@@ -7,27 +7,57 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #222; }
-    header { background: #1a1a1a; padding: 24px 40px; }
+    header { background: #1a1a1a; padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
     header h1 { color: #fff; font-size: 22px; font-weight: 600; letter-spacing: 0.05em; }
+    nav a { color: #ccc; text-decoration: none; margin-left: 24px; font-size: 14px; }
+    nav a:hover { color: #fff; }
     .hero { padding: 80px 40px; max-width: 900px; margin: 0 auto; text-align: center; }
     .hero h2 { font-size: 42px; font-weight: 700; margin-bottom: 20px; line-height: 1.2; }
-    .hero p { font-size: 18px; color: #555; line-height: 1.7; max-width: 600px; margin: 0 auto; }
+    .hero p { font-size: 18px; color: #555; line-height: 1.7; max-width: 600px; margin: 0 auto 40px; }
+    .btn { display: inline-block; background: #1a1a1a; color: #fff; padding: 14px 32px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 500; }
+    .btn:hover { background: #333; }
     .products { background: #f7f7f7; padding: 60px 40px; }
     .products h3 { text-align: center; font-size: 28px; margin-bottom: 40px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
     .card { background: #fff; border-radius: 8px; padding: 28px 20px; text-align: center; }
     .card h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
     .card p { font-size: 14px; color: #777; }
+    .stores { padding: 60px 40px; max-width: 900px; margin: 0 auto; text-align: center; }
+    .stores h3 { font-size: 28px; margin-bottom: 16px; }
+    .stores p { color: #555; margin-bottom: 32px; }
+    .store-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .store-btn { display: inline-block; padding: 14px 32px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 500; border: 2px solid #1a1a1a; color: #1a1a1a; }
+    .store-btn:hover { background: #1a1a1a; color: #fff; }
+    .contact { background: #f7f7f7; padding: 60px 40px; }
+    .contact h3 { text-align: center; font-size: 28px; margin-bottom: 12px; }
+    .contact .sub { text-align: center; color: #555; margin-bottom: 40px; }
+    form { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    form input, form textarea { padding: 12px 16px; border: 1px solid #ddd; border-radius: 6px; font-size: 15px; font-family: inherit; width: 100%; }
+    form textarea { height: 140px; resize: vertical; }
+    form input:focus, form textarea:focus { outline: none; border-color: #1a1a1a; }
+    form button { background: #1a1a1a; color: #fff; padding: 14px; border: none; border-radius: 6px; font-size: 15px; font-weight: 500; cursor: pointer; }
+    form button:hover { background: #333; }
+    .success { display: none; text-align: center; color: #2a7a2a; font-weight: 500; padding: 16px; background: #eafaea; border-radius: 6px; }
     footer { background: #1a1a1a; color: #aaa; text-align: center; padding: 24px; font-size: 14px; }
+    footer a { color: #aaa; text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: #fff; }
   </style>
 </head>
 <body>
-  <header><h1>BIG BOX ART</h1></header>
+  <header>
+    <h1>BIG BOX ART</h1>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#shop">Shop</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
   <div class="hero">
     <h2>Premium Wall Art, Made in the UK</h2>
     <p>Big Box Art is a UK-based specialist in high-quality wall art prints, canvas prints, and home accessories. All products are printed and dispatched from the United Kingdom.</p>
+    <a href="#shop" class="btn">Shop Now</a>
   </div>
-  <div class="products">
+  <div class="products" id="products">
     <h3>Our Products</h3>
     <div class="grid">
       <div class="card"><h4>Framed Prints</h4><p>Art prints in black, white, oak and walnut frames</p></div>
@@ -36,6 +66,41 @@
       <div class="card"><h4>Home Accessories</h4><p>Cushions, chopping boards, lap trays and more</p></div>
     </div>
   </div>
-  <footer><p>Big Box Art Limited &mdash; Registered in England and Wales &mdash; United Kingdom</p></footer>
+  <div class="stores" id="shop">
+    <h3>Shop Our Stores</h3>
+    <p>Find our full range of wall art and home accessories on the UK's leading marketplaces.</p>
+    <div class="store-links">
+      <a href="https://www.ebay.co.uk/str/bigboxart" target="_blank" class="store-btn">Shop on eBay</a>
+    </div>
+  </div>
+  <div class="contact" id="contact">
+    <h3>Contact Us</h3>
+    <p class="sub">Have a question? We'd love to hear from you.</p>
+    <form action="https://formspree.io/f/xzdyeqaj" method="POST" id="contactForm">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Your email address" required>
+      <input type="text" name="subject" placeholder="Subject">
+      <textarea name="message" placeholder="Your message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <div class="success" id="successMsg">Thanks for your message — we'll be in touch shortly.</div>
+  </div>
+  <footer>
+    <p>Big Box Art Limited &mdash; Registered in England and Wales &mdash; United Kingdom</p>
+    <p style="margin-top:8px;">
+      <a href="https://www.ebay.co.uk/str/bigboxart" target="_blank">eBay Store</a>
+      <a href="mailto:hello@bigboxart.co.uk">hello@bigboxart.co.uk</a>
+    </p>
+  </footer>
+  <script>
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('successMsg');
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const data = new FormData(form);
+      const res = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+      if (res.ok) { form.style.display = 'none'; success.style.display = 'block'; }
+    });
+  </script>
 </body>
 </html>
